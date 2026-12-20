@@ -15,6 +15,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+
+  # Use nftables since iptables is being deprecated
+  networking.nftables.enable = true;
   
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

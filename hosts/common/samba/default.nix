@@ -34,8 +34,20 @@
 
   # Necessary to connect to a computer using it's netbios name
   # https://nixos.wiki/wiki/Samba#Firewall_configuration
-  networking.firewall = lib.mkIf config.networking.firewall.enable { 
-    extraCommands = ''iptables -t raw -A OUTPUT -p udp -m udp --dport 137 -j CT --helper netbios-ns'';
+  # This config represent the following iptables command converted to nftables (used AI to help make it)
+  # iptables -t raw -A OUTPUT -p udp -m udp --dport 137 -j CT --helper netbios-ns'';
+  networking.nftables.tables."samba_netbios" = lib.mkIf config.networking.firewall.enable {
+    family = "inet";
+    content = ''
+      ct helper netbios-ns {
+        type "netbios-ns" protocol udp;
+      }
+
+      chain output {
+        type filter hook output priority filter;
+        udp dport 137 ct helper set "netbios-ns"
+      }
+    '';
   };
 
   # This is needed to be able to access the share by hostname
