@@ -85,7 +85,8 @@
 
   home.persistence."/persistent" = {
     files = [
-      ".config/cinnamon-monitors.xml" # Display config is in that file
+      ".config/cinnamon-monitors.xml" # Display config for x11 is in that file
+      ".config/cinnamon-monitors-wayland.xml" # Display config for wayland is in that file
     ];
 
     directories = [

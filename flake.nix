@@ -6,7 +6,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     #nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-23.11";
 
-    nix-ttf-ms-win11-auto.url = "github:kugland/nix-ttf-ms-win11-auto";
+    # TODO: Remove this once the following pull request is merged: https://github.com/NixOS/nixpkgs/pull/599058 
+    nixpkgs-fix-filen.url = "github:TheLimifiedLime/nixpkgs/fix-filen-desktop";
 
     disko = {
       url = "github:nix-community/disko";
@@ -91,6 +92,7 @@
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-fix-filen,
     home-manager,
     ...
   } @ inputs: let
@@ -132,6 +134,7 @@
         modules = [
           (makeHostnameOption hostname)
           ./hosts/${hostname}
+          (makeSpecificNixPkgsVersionModule "nixpkgs-fix-filen")
         ] ++ additionalModules;
       };
     };

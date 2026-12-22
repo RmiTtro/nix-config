@@ -4,6 +4,7 @@
   lib,
   config,
   pkgs,
+  pkgs-fix-filen,
   ...
 }: {
 
@@ -13,7 +14,7 @@
   
   home-manager = {
     extraSpecialArgs = { 
-      inherit inputs outputs;
+      inherit inputs outputs pkgs-fix-filen;
     };
     sharedModules = [ 
       outputs.homeManagerModules.addCopyOnChange 

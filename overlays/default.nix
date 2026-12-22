@@ -33,7 +33,7 @@ in
       }
     );
 
-    # TODO: Remove this overlay once I transition to using wayland
+    # TODO: Remove this overlay when I drop the ability to boot in X11
     # This overlay is to have asusctl compiled with X11 support
     asusctl = prev.asusctl.overrideAttrs(
       finalAttrs: previousAttrs: {

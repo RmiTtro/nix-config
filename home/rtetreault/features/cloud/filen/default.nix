@@ -3,9 +3,10 @@
   lib,
   config,
   pkgs,
+  pkgs-fix-filen,
   ...
 }: let
-  filen-desktop = pkgs.filen-desktop;
+  filen-desktop = pkgs-fix-filen.filen-desktop;
 in
 {
   imports = [ ../cloud-options.nix ];

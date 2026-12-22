@@ -9,10 +9,6 @@
   
   
   pyp = pkgs.pyp.overridePythonAttrs(old: rec {
-    # TODO: remove the check skip once pyp unit tests are fixed
-    # I disabled the unit tests since some are failling
-    # pyp is still working fine, my guess is that some changes in newer version of python break the tests
-    doCheck = false;
     propagatedBuildInputs = packagesAvailablesForPyp;
   });
 

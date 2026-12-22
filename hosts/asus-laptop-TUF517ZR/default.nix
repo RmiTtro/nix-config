@@ -6,7 +6,6 @@
   lib,
   config,
   pkgs,
-  pkgs-f89c670,
   ...
 }: {
   # You can import other NixOS modules here
@@ -98,19 +97,28 @@
         enableOffloadCmd = false;
       };
       
+      # These two settings only make sense for X11, they add configs specific to X11
+      # Even if I'm shifting to Wayland, I keep this setting activated so that it remain possible to boot in X11
       sync.enable = true;
-      reverseSync.enable = false; # TODO: Use this mode when it is no longer experimental 
+      # reverseSync.enable = false;
+      
       allowExternalGpu = false;
       intelBusId = "PCI:0:2:0";
       nvidiaBusId = "PCI:1:0:0";
     };
 
     # This to stop screen tearing as suggested on https://christitus.com/fix-screen-tearing-linux/
-    forceFullCompositionPipeline = true;
+    # Disabled since this setting only work for X11
+    # forceFullCompositionPipeline = true;
 
     # Allow to chose a specific driver version
     # package = config.boot.kernelPackages.nvidiaPackages.production;
   };
+
+  # Enabling sync for nvidia and having xserver enabled add xrandr commands to the setup commands of the display manager
+  # These commands make it impossible to start a Wayland session which is why they are removed here
+  # The absence of these commands don't seem to cause problems when booting in a X11 session
+  services.xserver.displayManager.setupCommands = lib.mkForce "";
 
   # Allow nvidia gpu to be used in container like podman or docker
   hardware.nvidia-container-toolkit.enable = true;
@@ -218,15 +226,16 @@
   };
 
   programs.rog-control-center.enable = true;
-  # TODO: use the autoStart option when it is fixed
-  # The logic behind the autoStart option does account for the prefix that was added to the .desktop file
-  # This is the reason that I'm doing it here manually
+  # TODO: Use autoStart when it work without issue for me
+  # I'm making my own autostart item so that I can had a delay
+  # The delay is for when I boot in an X11 session, without it rog start but there is no tray icon
   # programs.rog-control-center.autoStart = true;
   environment.systemPackages = with pkgs; [
     (pkgs.makeAutostartItem {
       name = "rog-control-center";
       srcPrefix = "org.opengamingcollective.";
       package = pkgs.asusctl;
+      condition = "X-GNOME-Autostart-Delay=10";
     })
   ];
   
